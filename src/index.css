@@ -1,0 +1,175 @@
+@import "tailwindcss";
+
+:root {
+  --color-primary: #F6C6D6;
+  --color-bg-pink: #FFF0F5;
+  --color-cream: #FFF9F7;
+  --color-berry: #7B1E3A;
+  --color-gloss: #E8658F;
+  --color-ink: #2B1B20;
+  --color-gold: #C9A27A;
+  --color-border: rgba(123, 30, 58, 0.12);
+  --color-muted: #765B63;
+  --font-ar: 'Cairo', system-ui, -apple-system, sans-serif;
+  --font-en-sans: 'DM Sans', system-ui, -apple-system, sans-serif;
+  --font-en-serif: 'Cormorant Garamond', Georgia, serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--color-cream);
+    color: var(--color-ink);
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--color-cream);
+    color: var(--color-ink);
+    font-family: var(--font-ar);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+
+  html[lang='en'] body {
+    font-family: var(--font-en-sans);
+  }
+}
+
+.font-serif-brand {
+  font-family: var(--font-en-serif);
+}
+
+.font-en-sans {
+  font-family: var(--font-en-sans);
+}
+
+@layer components {
+  /* Gloss shine sweep on hover */
+  .gloss-shine {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .gloss-shine::after {
+    content: '';
+    position: absolute;
+    top: -30%;
+    left: -130%;
+    width: 65%;
+    height: 160%;
+    background: linear-gradient(
+      110deg,
+      transparent 0%,
+      rgba(255, 255, 255, 0.08) 30%,
+      rgba(255, 255, 255, 0.48) 50%,
+      rgba(255, 255, 255, 0.08) 70%,
+      transparent 100%
+    );
+    transform: skewX(-18deg);
+    transition: left 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    pointer-events: none;
+  }
+
+  .gloss-shine:hover::after,
+  .gloss-shine:focus-visible::after {
+    left: 145%;
+  }
+
+  /* Glossy circular shade swatch */
+  .shade-swatch {
+    position: relative;
+    border-radius: 9999px;
+    box-shadow:
+      inset -3px -4px 8px rgba(43, 27, 32, 0.22),
+      inset 3px 3px 6px rgba(255, 255, 255, 0.45),
+      0 4px 10px rgba(123, 30, 58, 0.14);
+    transition: transform 0.22s ease, box-shadow 0.22s ease;
+  }
+
+  .shade-swatch::before {
+    content: '';
+    position: absolute;
+    top: 15%;
+    left: 20%;
+    width: 34%;
+    height: 22%;
+    border-radius: 9999px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.1));
+    transform: rotate(-28deg);
+    pointer-events: none;
+  }
+
+  .shade-swatch:hover {
+    transform: translateY(-2px) scale(1.07);
+  }
+}
+
+/* Marquee announcement bar */
+@keyframes marquee-ltr {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-50%); }
+}
+
+@keyframes marquee-rtl {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(50%); }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-ltr 26s linear infinite;
+}
+
+html[dir='rtl'] .marquee-track {
+  animation-name: marquee-rtl;
+}
+
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+/* Gentle scroll reveal */
+.reveal-up {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-up.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-up {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .marquee-track {
+    animation: none;
+  }
+  .gloss-shine::after {
+    display: none;
+  }
+}
+
+/* Soft page transition */
+@keyframes page-fade {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.page-enter {
+  animation: page-fade 0.35s ease-out;
+}
