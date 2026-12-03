@@ -6,7 +6,7 @@ import { BRAND_NAME } from '../i18n/translations';
  */
 export function normalizeWhatsappNumber(raw: string): string {
   const digits = (raw || '').replace(/\D/g, '');
-  if (!digits) return '201117952783';
+  if (!digits) return '201096591093';
   // If starts with 01xxxxxxxxx (local Egyptian 11-digit), prepend 2
   if (digits.startsWith('01') && digits.length === 11) {
     return `2${digits}`;

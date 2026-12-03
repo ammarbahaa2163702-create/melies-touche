@@ -1,7 +1,7 @@
 import type { Category, Order, Product, SiteSettings } from '../types';
 
 export const DEFAULT_SITE_SETTINGS: SiteSettings = {
-  whatsapp_number: '+201117952783',
+  whatsapp_number: '+201096591093',
   whatsapp_greeting_ar: "مرحباً Mélie's Touche 💗 أود الاستفسار عن المنتجات.",
   whatsapp_greeting_en: "Hello Mélie's Touche 💗 I would like to inquire about your lip products.",
   announcement_enabled: true,
